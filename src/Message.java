@@ -1,38 +1,41 @@
 import java.io.Serializable;
 
+@SuppressWarnings("serial")
 public class Message implements Serializable {
-    protected String type;
-    protected String status;
+    protected final MessageType type;
+    protected Status status;
     protected String text;
 
     public Message(){
-        this.type = "Undefined";
-        this.status = "Undefined";
+        this.type = MessageType.TEXT;
+        this.status = Status.UNDEFINED;
         this.text = "Undefined";
     }
 
-    public Message(String type, String status, String text){
-        this.type = setType(type);
-        this.status = setStatus(status);
-        this.text = setText(text);
+    public Message(MessageType type, Status status, String text){
+        this.type = type;
+        this.status = status;
+        this.text = text;
+    }
+    
+    public void setStatus(Status status) {
+    	this.status = status;
+    }
+    
+    public void setText(String text) {
+    	this.text = text;
+    }
+    
+    public MessageType getType() {
+    	return this.type;
     }
 
-    private void setType(String type){
+    public Status getStatus() {
+    	return this.status;
     }
 
-    private void setStatus(String status){
-    }
-
-    private void setText(String text){
-    }
-
-    public String getType(){
-    }
-
-    public String getStatus(){
-    }
-
-    public String getText(){
+    public String getText() {
+    	return this.text;
     }
 
 }
